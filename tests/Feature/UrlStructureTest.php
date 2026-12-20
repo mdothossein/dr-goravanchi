@@ -75,6 +75,12 @@ class UrlStructureTest extends TestCase
         $this->assertSame('https://dr-goravanchi.test/en/tat%d8%b4tattoo-removal-with-medlite-laser/', $page->url());
     }
 
+    public function test_no_static_robots_txt_overrides_the_dynamic_one(): void
+    {
+        // the web server would serve the file before Laravel: staging would say "allowed"
+        $this->assertFileDoesNotExist(public_path('robots.txt'));
+    }
+
     public function test_htaccess_never_strips_trailing_slashes(): void
     {
         $htaccess = file_get_contents(public_path('.htaccess'));
