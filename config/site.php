@@ -47,6 +47,13 @@ return [
 
     'default_image' => 'images/og-default.jpg',
 
+    /*
+     * Where /wp-content/uploads/ lives. Photos stay at their WordPress
+     * addresses (they are indexed in Google Images); on staging they are
+     * read from the live site.
+     */
+    'media_base' => env('MEDIA_BASE', 'https://dr-goravanchi.com'),
+
     /* Full-page cache (idea from Medalik). On shared hosting the store is "file". */
     'page_cache' => [
         'enabled' => (bool) env('PAGE_CACHE', true),

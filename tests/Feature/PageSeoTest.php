@@ -69,6 +69,31 @@ class PageSeoTest extends TestCase
             ->assertDontSee('Farhoud');
     }
 
+    public function test_english_home_has_the_full_design_and_links_to_real_procedure_pages(): void
+    {
+        $html = $this->get('/en/')->assertOk()->getContent();
+
+        $this->assertSame(1, substr_count($html, '<h1'));
+        $this->assertStringContainsString('<h1 class="hero__eyebrow">Dr. Farhood Goravanchi · Plastic, Aesthetic &amp; Reconstructive Surgeon in Tehran</h1>', $html);
+
+        foreach (['id="doctor"', 'id="procedures"', 'id="book"', 'class="diamond"', 'Credentials'] as $part) {
+            $this->assertStringContainsString($part, $html);
+        }
+
+        // English slugs differ from Persian ones in places; links must use the English page
+        $this->assertStringContainsString('href="https://dr-goravanchi.test/en/breast-lift-mastopexy/"', $html);
+        $this->assertStringContainsString('href="https://dr-goravanchi.test/en/rhinoplasty/"', $html);
+        $this->assertStringNotContainsString('href="https://dr-goravanchi.test/en/breast-lift/"', $html);
+    }
+
+    public function test_persian_home_links_to_persian_slugs(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('href="https://dr-goravanchi.test/breast-lift/"', false)
+            ->assertSee('href="https://dr-goravanchi.test/but-aug/"', false)
+            ->assertDontSee('/en/rhinoplasty/"', false);
+    }
+
     public function test_body_html_is_sanitized_on_save(): void
     {
         $page = Page::factory()->create(['body' => '<p onclick="x()">ok</p><script>alert(1)</script>']);
