@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\Url;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Cookie;
@@ -41,7 +42,8 @@ class StagingAuth
                 return $this->locked($request, failed: true);
             }
 
-            return redirect()->to($this->safeNext((string) $request->input('next')), 303)
+            // a full URL: redirect()->to() would strip the trailing slash from a bare path
+            return redirect()->to(Url::base().$this->safeNext((string) $request->input('next')), 303)
                 ->withCookie(new Cookie(self::COOKIE, $token, now()->addDays(30), '/', null, $request->isSecure(), true, false, Cookie::SAMESITE_LAX));
         }
 
