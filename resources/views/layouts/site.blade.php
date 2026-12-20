@@ -39,8 +39,8 @@
 
         <nav class="site-nav" id="site-nav" aria-label="{{ __('site.menu') }}" data-menu>
             <ul class="site-nav__group site-nav__group--start">
-                <li><a href="{{ site_url() }}#procedures">{{ $en ? 'Procedures' : 'خدمات' }}</a></li>
-                <li><a href="{{ $aboutUrl }}">{{ $en ? 'About' : 'دربارهٔ دکتر' }}</a></li>
+                <li><a class="site-nav__caret" href="{{ site_url() }}#procedures">{{ $en ? 'Procedures' : 'خدمات' }}</a></li>
+                <li><a class="site-nav__caret" href="{{ $aboutUrl }}">{{ $en ? 'About' : 'دربارهٔ دکتر' }}</a></li>
                 <li><a href="{{ site_url('blog') }}">{{ __('site.blog') }}</a></li>
             </ul>
             <ul class="site-nav__group site-nav__group--end">
@@ -66,6 +66,10 @@
             <span class="brand__name">{{ $en ? 'Goravanchi' : 'گوراوانچی' }}</span>
             <span class="brand__sub">{{ $en ? 'Plastic Surgery' : 'جراحی پلاستیک' }}</span>
         </a>
+
+        <div class="site-footer__logos">
+            <img src="{{ \App\Support\Procedures::media('2026/08/11111111.jpg') }}" alt="{{ config('clinic.i18n.'.$locale.'.member_of.0') }}" width="1000" height="400" loading="lazy">
+        </div>
 
         <div class="site-footer__grid">
             <div>
