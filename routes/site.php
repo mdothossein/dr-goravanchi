@@ -16,7 +16,11 @@
 use App\Http\Controllers\Site\BlogController;
 use App\Http\Controllers\Site\PageController;
 use App\Http\Controllers\Site\SeoController;
+use App\Support\Url;
 use Illuminate\Support\Facades\Route;
+
+// staging sign-in: handled entirely by StagingAuth; on production it just goes home
+Route::match(['get', 'post'], '/_staging', fn () => redirect()->to(Url::to(''), 302))->name('staging.login');
 
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 Route::get('/sitemap.xml', [SeoController::class, 'index'])->name('sitemap');

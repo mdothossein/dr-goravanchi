@@ -67,4 +67,35 @@ class IndexingTest extends TestCase
         $this->get('/', ['PHP_AUTH_USER' => 'clinic', 'PHP_AUTH_PW' => 'wrong'])->assertStatus(401);
         $this->get('/', ['PHP_AUTH_USER' => 'clinic', 'PHP_AUTH_PW' => 'secret'])->assertOk();
     }
+
+    public function test_staging_sign_in_form_sets_a_cookie_that_unlocks_the_site(): void
+    {
+        config(['site.staging_auth.user' => 'clinic', 'site.staging_auth.password' => 'secret']);
+
+        $this->get('/en/')->assertStatus(401)
+            ->assertHeader('Cache-Control', 'no-store, private')
+            ->assertSee('<form method="post" action="/_staging/">', false)
+            ->assertSee('name="next" value="/en/"', false);
+
+        $this->post('/_staging/', ['user' => 'clinic', 'password' => 'wrong', 'next' => '/en/'])
+            ->assertStatus(401)->assertSee('Wrong username or password.');
+
+        $response = $this->post('/_staging/', ['user' => 'clinic', 'password' => 'secret', 'next' => '/en/'])
+            ->assertStatus(303)->assertRedirect('https://dr-goravanchi.test/en/');
+
+        $cookie = collect($response->headers->getCookies())->firstWhere(fn ($c) => $c->getName() === 'staging_ok');
+        $this->assertNotNull($cookie);
+        $this->assertTrue($cookie->isHttpOnly());
+
+        $this->withUnencryptedCookie('staging_ok', $cookie->getValue())->get('/en/')->assertOk();
+        $this->withUnencryptedCookie('staging_ok', 'forged')->get('/en/')->assertStatus(401);
+    }
+
+    public function test_sign_in_never_redirects_to_another_site(): void
+    {
+        config(['site.staging_auth.user' => 'clinic', 'site.staging_auth.password' => 'secret']);
+
+        $this->post('/_staging/', ['user' => 'clinic', 'password' => 'secret', 'next' => '//evil.example/'])
+            ->assertRedirect('https://dr-goravanchi.test/');
+    }
 }
