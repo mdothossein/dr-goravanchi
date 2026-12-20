@@ -2,9 +2,11 @@
 # Runs on "Deploy HEAD Commit" in cPanel Git Version Control (production branch).
 # The host has no SSH, so this is the only place artisan runs.
 #
-# Layout (the host forces document roots inside public_html):
-#   code:      /home/drgoravanchicom/apps/dr-goravanchi          (outside the web folder)
-#   doc root:  /home/drgoravanchicom/public_html/new.dr-goravanchi.com  → symlink to code/public
+# Layout (the host forces document roots inside public_html, and LiteSpeed
+# does not follow a symlinked document root):
+#   code:      /home/drgoravanchicom/apps/dr-goravanchi                 (outside the web folder)
+#   doc root:  /home/drgoravanchicom/public_html/new.dr-goravanchi.com  (copy of public/ +
+#              deploy/cpanel/index.php, which loads the code from the folder above)
 # so .env, the SQLite database and the code are never reachable over the web.
 #
 # .env and database/database.sqlite are not in git and survive every deploy.
@@ -17,8 +19,11 @@ deployment:
     - test -f .env || sed -e 's#^APP_URL=.*#APP_URL=https://new.dr-goravanchi.com#' .env.example > .env
     - grep -q '^APP_KEY=base64' .env || $PHP artisan key:generate --force
     - test -f database/database.sqlite || touch database/database.sqlite
-    - if [ ! -L "$DOCROOT" ]; then mkdir -p /home/drgoravanchicom/apps/backup && mv "$DOCROOT" "/home/drgoravanchicom/apps/backup/new.dr-goravanchi.com-$(date +%Y%m%d%H%M%S)" && ln -s "$REPO/public" "$DOCROOT"; fi
+    - if [ -L "$DOCROOT" ]; then rm "$DOCROOT"; fi
+    - mkdir -p "$DOCROOT"
     - $PHP artisan down --retry=15 || true
+    - /usr/bin/rsync -a --delete --exclude=.well-known --exclude=cgi-bin --exclude=index.php "$REPO/public/" "$DOCROOT/"
+    - /bin/cp -f "$REPO/deploy/cpanel/index.php" "$DOCROOT/index.php"
     - $PHP artisan migrate --force
     - $PHP artisan optimize:clear
     - $PHP artisan optimize
