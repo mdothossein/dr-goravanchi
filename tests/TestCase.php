@@ -15,13 +15,14 @@ abstract class TestCase extends BaseTestCase
     protected function prepareUrlForRequest($uri)
     {
         $raw = $uri instanceof Uri ? $uri->value() : (string) $uri;
-        $url = parent::prepareUrlForRequest($uri);
-        $path = (string) parse_url($raw, PHP_URL_PATH);
+        [$path, $query] = array_pad(explode('?', $raw, 2), 2, null);
 
-        if ($path !== '' && $path !== '/' && str_ends_with($path, '/') && ! str_contains($raw, '?')) {
+        $url = parent::prepareUrlForRequest($path);
+
+        if ($path !== '' && $path !== '/' && str_ends_with($path, '/')) {
             $url .= '/';
         }
 
-        return $url;
+        return $url.($query !== null ? '?'.$query : '');
     }
 }

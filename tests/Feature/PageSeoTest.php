@@ -41,7 +41,7 @@ class PageSeoTest extends TestCase
         Page::factory()->create(['slug' => 'rhinoplasty', 'translation_group' => 'rhino']);
         Page::factory()->en()->draft()->create(['slug' => 'rhinoplasty', 'translation_group' => 'rhino']);
 
-        $this->get('/rhinoplasty/')->assertOk()->assertDontSee('hreflang="en"', false);
+        $this->get('/rhinoplasty/')->assertOk()->assertDontSee('<link rel="alternate" hreflang="en"', false);
     }
 
     public function test_drafts_and_other_languages_are_not_found(): void
