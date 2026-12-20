@@ -1,0 +1,49 @@
+name: build production branch
+
+# cPanel has no SSH and no Composer. After tests pass on main, this builds the
+# "production" branch: the same code plus vendor/ (no dev packages, PHP 8.4).
+# cPanel "Git Version Control" pulls that branch and runs .cpanel.yml.
+
+on:
+  workflow_run:
+    workflows: [tests]
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-production
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: intl, mbstring, pdo_sqlite, gd
+          coverage: none
+
+      - name: Install production dependencies
+        run: composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader --no-scripts
+
+      - name: Commit vendor to the production branch
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -B production
+          # vendor is ignored on main; keep it on this branch only
+          sed -i '/^\/vendor$/d' .gitignore
+          rm -rf tests .github/workflows/tests.yml
+          git add -A
+          git commit -q -m "Build ${GITHUB_SHA::7} from main (${{ github.event.workflow_run.head_sha }})"
+          git push -f origin production

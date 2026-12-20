@@ -1,0 +1,15 @@
+---
+# Runs in the repository folder on "Deploy HEAD Commit" in cPanel Git Version Control
+# (production branch). This is our only way to run artisan: the host has no SSH.
+# .env and database/database.sqlite are not in git and survive every deploy.
+deployment:
+  tasks:
+    - export PHP=/opt/alt/php84/usr/bin/php
+    - test -f .env || cp .env.example .env
+    - grep -q '^APP_KEY=base64' .env || $PHP artisan key:generate --force
+    - test -f database/database.sqlite || touch database/database.sqlite
+    - $PHP artisan down --retry=15 || true
+    - $PHP artisan migrate --force
+    - $PHP artisan optimize:clear
+    - $PHP artisan optimize
+    - $PHP artisan up

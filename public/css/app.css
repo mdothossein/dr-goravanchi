@@ -1,0 +1,67 @@
+/*
+ * One small stylesheet, no build step (like Medalik and 30niz).
+ * Colors only through --c-* variables. Base styles for the skeleton;
+ * the Ghavami-style home design is added on top of this.
+ */
+:root {
+    --c-bg: #ffffff;
+    --c-surface: #f6f4f1;
+    --c-text: #1f1d1a;
+    --c-muted: #6b665e;
+    --c-line: #e4dfd8;
+    --c-accent: #8a6d46;
+    --c-accent-ink: #ffffff;
+    --c-dark: #151412;
+    --font: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    --wrap: 72rem;
+    --radius: 6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: var(--font); font-size: 1.0625rem; line-height: 1.8; color: var(--c-text); background: var(--c-bg); }
+.lang-en body, body.lang-en { line-height: 1.65; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--c-accent); }
+h1, h2, h3 { line-height: 1.35; }
+h1 { font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); margin: 0 0 .5em; }
+
+.wrap { width: min(100% - 2rem, var(--wrap)); margin-inline: auto; }
+.skip { position: absolute; inset-inline-start: -999px; }
+.skip:focus { inset-inline-start: 1rem; top: 1rem; background: var(--c-bg); padding: .5rem 1rem; z-index: 10; }
+
+.btn { display: inline-block; background: var(--c-accent); color: var(--c-accent-ink); padding: .75rem 1.5rem; border-radius: var(--radius); text-decoration: none; font-weight: 600; }
+.btn:hover { filter: brightness(1.08); }
+.btn--small { padding: .4rem 1rem; font-size: .9375rem; }
+
+.site-header { border-bottom: 1px solid var(--c-line); background: var(--c-bg); }
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; flex-wrap: wrap; }
+.brand { font-weight: 700; color: var(--c-text); text-decoration: none; }
+.site-nav { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+.site-nav a:not(.btn) { color: var(--c-text); text-decoration: none; }
+
+.breadcrumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 1rem auto; font-size: .875rem; color: var(--c-muted); }
+.breadcrumbs li + li::before { content: "/"; margin-inline-end: .5rem; }
+
+.hero { background: var(--c-dark); color: var(--c-accent-ink); padding: 4rem 0; }
+.lead { font-size: 1.1875rem; color: var(--c-muted); }
+.hero .lead { color: inherit; opacity: .85; }
+.page-head { padding: 2rem 0 1rem; }
+.page-image { border-radius: var(--radius); margin-bottom: 2rem; }
+.meta { color: var(--c-muted); font-size: .9375rem; }
+
+.prose { max-width: 46rem; }
+.prose h2 { margin-top: 2em; }
+.prose table { border-collapse: collapse; width: 100%; }
+.prose th, .prose td { border: 1px solid var(--c-line); padding: .5rem .75rem; text-align: start; }
+
+.card { border-bottom: 1px solid var(--c-line); padding: 1.25rem 0; }
+.card h2 { font-size: 1.25rem; margin: 0 0 .25rem; }
+.card h2 a { color: var(--c-text); text-decoration: none; }
+.related { margin: 3rem 0; padding: 1.5rem; background: var(--c-surface); border-radius: var(--radius); }
+.pagination { display: flex; gap: 1rem; justify-content: center; margin: 2rem 0; }
+
+.site-footer { margin-top: 4rem; background: var(--c-dark); color: var(--c-accent-ink); padding: 2.5rem 0; font-size: .9375rem; }
+.site-footer a { color: inherit; }
+.site-footer__grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.site-footer__name { font-weight: 700; }
