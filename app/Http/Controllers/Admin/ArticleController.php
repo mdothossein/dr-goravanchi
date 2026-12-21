@@ -81,7 +81,7 @@ class ArticleController extends Controller
         $data['slug'] = trim(rawurldecode($data['slug']), '/ ');
         $taken = Article::query()->where('locale', $data['locale'])->where('slug', $data['slug'])->when($article, fn ($q) => $q->whereKeyNot($article->id))->exists();
         abort_if($taken, 422, 'این نامک در این زبان قبلاً استفاده شده است.');
-        $data['translation_group'] = $data['translation_group'] ?: ($article?->translation_group ?? Str::random(12));
+        $data['translation_group'] = ($data['translation_group'] ?? null) ?: ($article?->translation_group ?? Str::random(12));
 
         return $data;
     }

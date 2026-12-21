@@ -82,7 +82,7 @@ class PageController extends Controller
         $data['slug'] = trim(rawurldecode($data['slug']), '/ ');
         $taken = Page::query()->where('locale', $data['locale'])->where('slug', $data['slug'])->when($page, fn ($q) => $q->whereKeyNot($page->id))->exists();
         abort_if($taken, 422, 'این نامک در این زبان قبلاً استفاده شده است.');
-        $data['translation_group'] = $data['translation_group'] ?: ($page?->translation_group ?? Str::random(12));
+        $data['translation_group'] = ($data['translation_group'] ?? null) ?: ($page?->translation_group ?? Str::random(12));
 
         return $data;
     }

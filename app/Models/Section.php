@@ -230,7 +230,8 @@ class Section extends Model
     public function placeholderCount(): int
     {
         $count = 0;
-        array_walk_recursive($this->data ?? [], function ($v) use (&$count) {
+        $data = $this->data ?? [];
+        array_walk_recursive($data, function ($v) use (&$count) {
             if (is_string($v) && self::isPlaceholder($v)) {
                 $count++;
             }
