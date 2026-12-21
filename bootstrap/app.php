@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\CachePage;
+use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\RobotsTag;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
@@ -36,11 +37,12 @@ return Application::configure(basePath: dirname(__DIR__))
             SecurityHeaders::class,
         ]);
 
-        $middleware->appendToGroup('web', [StagingAuth::class, RobotsTag::class.':noindex', SecurityHeaders::class]);
+        $middleware->appendToGroup('web', [StagingAuth::class, RobotsTag::class.':noindex', SecurityHeaders::class.':admin']);
 
         $middleware->alias([
             'locale' => SetLocale::class,
             'noindex' => RobotsTag::class.':noindex',
+            'admin' => EnsureAdmin::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

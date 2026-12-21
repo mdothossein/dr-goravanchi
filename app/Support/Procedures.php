@@ -45,6 +45,24 @@ final class Procedures
         return $out;
     }
 
+    /**
+     * The category whose list contains this page, for the sidebar.
+     *
+     * @return array{key: string, label: string, url: string, image: string, items: list<array{label: string, url: string}>}|null
+     */
+    public static function categoryFor(string $url, ?string $locale = null): ?array
+    {
+        foreach (self::categories($locale) as $category) {
+            foreach ($category['items'] as $item) {
+                if ($item['url'] === $url) {
+                    return $category;
+                }
+            }
+        }
+
+        return null;
+    }
+
     /** URL of a file in the WordPress uploads folder (kept at the same address after migration). */
     public static function media(string $path): string
     {

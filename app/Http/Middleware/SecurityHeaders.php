@@ -14,22 +14,19 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class SecurityHeaders
 {
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next, string $mode = 'site'): Response
     {
         $response = $next($request);
         $nonce = csp_nonce();
 
-        // hosts of the (temporary) mock-up videos, if any are configured
-        $media = collect(config('site.mockup'))->filter()
-            ->map(fn ($url) => parse_url($url, PHP_URL_SCHEME).'://'.parse_url($url, PHP_URL_HOST))
-            ->unique()->implode(' ');
-
         $csp = implode('; ', [
             "default-src 'self'",
             "script-src 'self' 'nonce-$nonce'",
-            "style-src 'self' 'nonce-$nonce'",
-            "img-src 'self' data: https:",
-            trim("media-src 'self' $media"),
+            // the admin panel (private, noindex) uses style attributes; the public site does not
+            $mode === 'admin' ? "style-src 'self' 'unsafe-inline'" : "style-src 'self' 'nonce-$nonce'",
+            "img-src 'self' data: blob: https:",
+            // videos chosen in the page builder may live on another https host
+            "media-src 'self' https:",
             "font-src 'self'",
             "connect-src 'self'",
             "frame-src 'self' https://www.google.com https://www.aparat.com https://www.youtube-nocookie.com",

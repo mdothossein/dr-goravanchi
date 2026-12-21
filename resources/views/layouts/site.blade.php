@@ -53,7 +53,9 @@
     </div>
 </header>
 
+@unless (View::hasSection('no_breadcrumbs'))
 @include('partials.breadcrumbs')
+@endunless
 
 <main id="main">
 @yield('content')
@@ -68,7 +70,7 @@
         </a>
 
         <div class="site-footer__logos">
-            <img src="{{ \App\Support\Procedures::media('2026/08/11111111.jpg') }}" alt="{{ config('clinic.i18n.'.$locale.'.member_of.0') }}" width="1000" height="400" loading="lazy">
+            @include('partials.sections', ['area' => 'footer'])
         </div>
 
         <div class="site-footer__grid">

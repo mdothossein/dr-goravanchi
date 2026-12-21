@@ -54,18 +54,6 @@ return [
      */
     'media_base' => env('MEDIA_BASE', 'https://dr-goravanchi.com'),
 
-    /*
-     * Temporary sample videos for the design mock-up shown to the doctor.
-     * Set only in the staging .env, never in the repository; empty = the
-     * sections fall back to the clinic's own photos.
-     */
-    'mockup' => [
-        'hero_video' => env('MOCKUP_HERO_VIDEO'),
-        'hero_poster' => env('MOCKUP_HERO_POSTER'),
-        'aesthetic_video' => env('MOCKUP_AESTHETIC_VIDEO'),
-        'aesthetic_poster' => env('MOCKUP_AESTHETIC_POSTER'),
-    ],
-
     /* Full-page cache (idea from Medalik). On shared hosting the store is "file". */
     'page_cache' => [
         'enabled' => (bool) env('PAGE_CACHE', true),
