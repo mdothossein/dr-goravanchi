@@ -4,7 +4,7 @@
 
     $locale = app()->getLocale();
     $en = $locale === 'en';
-    $built = Section::query()->where('area', 'page:'.$page->id)->exists();
+    $built = Section::areaIsBuilt('page:'.$page->id);
     $category = Procedures::categoryFor($page->url());
     $others = array_filter(Procedures::categories(), fn ($c) => $c['key'] !== ($category['key'] ?? null));
     $updated = $page->updated_at ?? $page->published_at;

@@ -7,6 +7,7 @@ use App\Models\Section;
 use App\Models\User;
 use App\Support\Builder\SectionDefaults;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class AdminTest extends TestCase
@@ -49,6 +50,15 @@ class AdminTest extends TestCase
 
         $this->actingAs($this->admin())->post('/admin/sections/seed', ['area' => 'home:en'])->assertRedirect();
         $this->assertSame(count(SectionDefaults::rows('home:en')), Section::query()->where('area', 'home:en')->count());
+    }
+
+    public function test_site_works_before_the_builder_tables_exist(): void
+    {
+        Schema::drop('sections');
+
+        $this->get('/en/')->assertOk()->assertSee('class="doctor"', false);
+        Page::factory()->en()->create(['slug' => 'rhinoplasty']);
+        $this->get('/en/rhinoplasty/')->assertOk();
     }
 
     public function test_editing_a_section_changes_the_site_and_rebuilds_the_cache(): void

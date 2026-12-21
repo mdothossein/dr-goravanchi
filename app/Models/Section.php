@@ -6,6 +6,7 @@ use App\Support\Builder\SectionDefaults;
 use App\Support\ContentVersion;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\QueryException;
 
 /**
  * Page builder section (pattern from Charminja).
@@ -196,13 +197,28 @@ class Section extends Model
      */
     public static function forArea(string $area): Collection
     {
-        $saved = static::query()->where('area', $area)->orderBy('sort')->get();
+        try {
+            $saved = static::query()->where('area', $area)->orderBy('sort')->get();
+        } catch (QueryException) {
+            // table not migrated yet (first deploy, before /admin/setup): show the defaults
+            return SectionDefaults::for($area);
+        }
 
         if ($saved->isNotEmpty()) {
             return $saved->where('is_active', true)->values();
         }
 
         return SectionDefaults::for($area);
+    }
+
+    /** Whether the area has saved sections (false when the table does not exist yet). */
+    public static function areaIsBuilt(string $area): bool
+    {
+        try {
+            return static::query()->where('area', $area)->exists();
+        } catch (QueryException) {
+            return false;
+        }
     }
 
     public function label(): string
