@@ -87,7 +87,8 @@ p { margin: 0 0 1.1em; }
 .has-hero .site-header.is-scrolled, .site-header.is-open { background: var(--c-bg); color: var(--c-ink); box-shadow: 0 1px 0 var(--c-line); }
 .site-header__inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 3rem; min-height: var(--header-h); width: min(100% - 2.5rem, 90rem); margin-inline: auto; }
 .brand { grid-column: 2; grid-row: 1; display: grid; justify-items: center; text-decoration: none; line-height: 1; }
-.brand__emblem { width: auto; height: 2.75rem; margin-bottom: .35rem; }
+.brand__emblem { width: auto; height: 2.75rem; margin-bottom: .35rem; filter: brightness(.72) saturate(1.6) contrast(1.15); }
+.brand--footer .brand__emblem { filter: none; }
 .brand__name { font-family: var(--font-serif); font-weight: 500; font-size: 1.375rem; letter-spacing: .03em; text-transform: uppercase; color: var(--c-accent); }
 .brand__sub { font-size: .5625rem; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; margin-top: .3rem; }
 .lang-fa .brand__name { font-family: Vazirmatn, Tahoma, sans-serif; letter-spacing: 0; font-size: 1.25rem; }
