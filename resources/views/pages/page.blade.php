@@ -65,10 +65,10 @@
                 </ul>
             </nav>
         @endif
-        @foreach (array_slice($others, 0, 3) as $cat)
-            <a class="side-promo" href="{{ $cat['url'] }}">
-                <img src="{{ $cat['image'] }}" alt="" width="400" height="500" loading="lazy" decoding="async">
-                <span>{{ $cat['label'] }}</span>
+        {{-- gallery banners carry their own words, like the live site --}}
+        @foreach ($others as $cat)
+            <a class="side-gallery" href="{{ $cat['url'] }}">
+                <img src="{{ $cat['gallery'] }}" alt="{{ $cat['label'] }}" width="544" height="287" loading="lazy" decoding="async">
             </a>
         @endforeach
     </aside>

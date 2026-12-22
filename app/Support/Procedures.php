@@ -10,7 +10,7 @@ namespace App\Support;
 final class Procedures
 {
     /**
-     * @return list<array{key: string, label: string, url: string, image: string, items: list<array{label: string, url: string}>}>
+     * @return list<array{key: string, label: string, url: string, image: string, gallery: string, items: list<array{label: string, url: string}>}>
      */
     public static function categories(?string $locale = null): array
     {
@@ -37,7 +37,8 @@ final class Procedures
                 'key' => $key,
                 'label' => $category['label'][$locale] ?? $category['label']['en'],
                 'url' => $items[0]['url'],
-                'image' => self::media(is_array($category['image']) ? ($category['image'][$locale] ?? reset($category['image'])) : $category['image']),
+                'image' => self::media($category['image']),
+                'gallery' => self::media($category['gallery'][$locale] ?? $category['image']),
                 'items' => $items,
             ];
         }
@@ -48,7 +49,7 @@ final class Procedures
     /**
      * The category whose list contains this page, for the sidebar.
      *
-     * @return array{key: string, label: string, url: string, image: string, items: list<array{label: string, url: string}>}|null
+     * @return array{key: string, label: string, url: string, image: string, gallery: string, items: list<array{label: string, url: string}>}|null
      */
     public static function categoryFor(string $url, ?string $locale = null): ?array
     {
