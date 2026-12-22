@@ -60,7 +60,6 @@ p { margin: 0 0 1.1em; }
 .display { --lines: 2; font-family: var(--font-display); font-size: clamp(3rem, 1.4rem + 5vw, 6.75rem); line-height: .92; text-transform: uppercase; letter-spacing: -.01em; margin: 0; color: var(--c-ink); transform: scaleY(1.32); transform-origin: top left;
     /* scaleY does not take layout space: reserve the extra height below so the script line never overlaps */
     margin-bottom: calc(.92em * .32 * var(--lines) + .25em); }
-.display:not(:has(br, span + span)):where(.feature *) { --lines: 1; }
 [dir="rtl"] .display { transform-origin: top right; }
 .display span { display: block; }
 .display--center { text-align: center; transform-origin: top center; }
@@ -373,7 +372,8 @@ p { margin: 0 0 1.1em; }
     .doctor__visual { padding-inline-start: 8%; }
     .phone { width: min(70%, 18rem); }
     .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .diamonds { --tile: 46vw; }
+    .diamonds { --tile: 33vw; }
+    .diamond__label { font-size: clamp(.7rem, 3.4vw, 1rem); }
     .reviews__photo--a, .reviews__photo--b, .quote--a, .quote--b { grid-column: 1 / -1; }
 }
 @media (max-width: 34rem) {
