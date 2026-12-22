@@ -165,15 +165,18 @@ final class SectionDefaults
         ]];
     }
 
-    /** @return list<array{image: string, alt: string}> */
+    /**
+     * The doctor's own memberships only (cut out of the live site's 11111111.jpg, white on transparent).
+     * Files live in public/brand on the host (see README).
+     *
+     * @return list<array{image: string, alt: string}>
+     */
     private static function footerLogos(): array
     {
-        $logos = [['image' => Procedures::media('2026/08/11111111.jpg'), 'alt' => config('clinic.i18n.en.member_of.0')]];
-
-        foreach (['1' => 'ib', '2' => 'ob', '3' => 'hb', '4' => 'lb', '6' => 'mb', '7' => 'gb'] as $n => $hash) {
-            $logos[] = ['image' => self::G."orig/themes/ghavamiplasticsurgery_com/static/images/footer-accolade-{$n}@2x.png.t17iy{$hash}.webp", 'alt' => ''];
-        }
-
-        return $logos;
+        return [
+            ['image' => '/brand/iran-surgeons-association.webp', 'alt' => 'Iranian Surgical Society'],
+            ['image' => '/brand/iran-plastic-surgeons-society.webp', 'alt' => 'Iranian Society of Plastic and Aesthetic Surgeons'],
+            ['image' => '/brand/asaps-member.webp', 'alt' => 'Member of the American Society for Aesthetic Plastic Surgery'],
+        ];
     }
 }

@@ -27,6 +27,7 @@ php artisan test && vendor/bin/pint --test
 ### چیدمان
 
 - کد: `/home/drgoravanchicom/apps/dr-goravanchi`، بیرون از پوشهٔ وب.
+- پوشهٔ `brand/` در ریشهٔ سایت (گل عباسی `gol-abbasi.webp` و سه لوگوی عضویت دکتر) و `uploads/` در ریپو نیستند و فقط روی هاست‌اند. این فایل‌ها از تصاویر سایت وردپرس (`869d7322-….jpg` و `11111111.jpg`) با پس‌زمینهٔ شفاف ساخته شده‌اند. rsync در `.cpanel.yml` به این دو پوشه دست نمی‌زند.
 - ریشهٔ ساب‌دامنه: `public_html/new.dr-goravanchi.com`. در اولین deploy، `.cpanel.yml` آن را به لینک (symlink) به `public/` کد تبدیل می‌کند، پس `.env` و دیتابیس هیچ‌وقت از وب در دسترس نیستند.
 
 ### راه‌اندازی یک‌باره

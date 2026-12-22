@@ -27,7 +27,7 @@
 <header class="site-header" data-header>
     <div class="site-header__inner">
         <a class="brand" href="{{ site_url() }}" aria-label="{{ config('site.locales.'.$locale.'.site_name') }}">
-            <span class="brand__mono" aria-hidden="true">FG</span>
+            <img class="brand__emblem" src="/brand/gol-abbasi.webp" alt="" width="314" height="320" decoding="async">
             <span class="brand__name">{{ $en ? 'Goravanchi' : 'گوراوانچی' }}</span>
             <span class="brand__sub">{{ $en ? 'Plastic Surgery' : 'جراحی پلاستیک' }}</span>
         </a>
@@ -64,7 +64,7 @@
 <footer class="site-footer">
     <div class="wrap">
         <a class="brand brand--footer" href="{{ site_url() }}">
-            <span class="brand__mono" aria-hidden="true">FG</span>
+            <img class="brand__emblem" src="/brand/gol-abbasi.webp" alt="" width="314" height="320" decoding="async">
             <span class="brand__name">{{ $en ? 'Goravanchi' : 'گوراوانچی' }}</span>
             <span class="brand__sub">{{ $en ? 'Plastic Surgery' : 'جراحی پلاستیک' }}</span>
         </a>

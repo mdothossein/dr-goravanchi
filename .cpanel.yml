@@ -22,7 +22,7 @@ deployment:
     - if [ -L "$DOCROOT" ]; then rm "$DOCROOT"; fi
     - mkdir -p "$DOCROOT"
     - $PHP artisan down --retry=15 || true
-    - /usr/bin/rsync -a --delete --exclude=.well-known --exclude=cgi-bin --exclude=index.php "$REPO/public/" "$DOCROOT/"
+    - /usr/bin/rsync -a --delete --exclude=.well-known --exclude=cgi-bin --exclude=index.php --exclude=uploads --exclude=brand "$REPO/public/" "$DOCROOT/"
     - /bin/cp -f "$REPO/deploy/cpanel/index.php" "$DOCROOT/index.php"
     - $PHP artisan migrate --force
     - $PHP artisan optimize:clear
