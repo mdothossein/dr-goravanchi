@@ -1,48 +1,29 @@
-{{-- Line drawing of Tehran: Alborz range, Azadi Tower, Milad Tower, street. Decorative. --}}
-<svg class="tehran {{ $class ?? '' }}" viewBox="0 0 600 770" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-    {{-- Alborz mountains --}}
-    <path class="tehran__far" d="M0 382 L48 352 L86 366 L138 318 L176 344 L232 300 L288 338 L326 314 L372 340 L418 306 L476 336 L522 296 L566 326 L600 312"/>
-    <path class="tehran__far" d="M138 318 L150 330 L160 324 M232 300 L246 316 L258 308 M418 306 L432 322 L442 314 M522 296 L536 312 L548 304"/>
+{{-- Line drawing of Tehran: Milad Tower and Azadi Tower on a street line. Decorative. --}}
+<svg class="tehran {{ $class ?? '' }}" viewBox="0 0 200 480" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    {{-- Milad Tower: antenna, crown, decks, lattice band, funnel, tapering shaft, lobby --}}
+    <path d="M42 6 V96 M40.2 96 L41 58 M43.8 96 L43 58 M39.6 82 H44.4 M40.4 68 H43.6 M41 44 H43"/>
+    <path d="M35 104 L37.5 96 H46.5 L49 104 Z"/>
+    <path d="M29 112 L33 104 H51 L55 112 M31 108.5 H53"/>
+    <path d="M22 124 L28 112 H56 L62 124 Z M25 118 H59 M30 112 V124 M38 112 V124 M46 112 V124 M54 112 V124"/>
+    <path d="M22 124 L20 140 H64 L62 124 M21 132 H63"/>
+    <path class="tehran__soft" d="M20 140 L25 124 L30 140 L35 124 L40 140 L45 124 L50 140 L55 124 L60 140 L63 128"/>
+    <path d="M20 140 Q31 149 37.5 168 M64 140 Q53 149 46.5 168 M37.5 168 H46.5 M27 147 H57"/>
+    <path d="M37.5 168 L33.5 440 M46.5 168 L50.5 440"/>
+    <path class="tehran__soft" d="M42 168 V440 M36.6 236 H47.4 M35.8 306 H48.2 M34.8 376 H49.2"/>
+    <path d="M33.5 440 L24 452 V470 M50.5 440 L60 452 V470 M24 452 H60 M30 458 V470 M42 456 V470 M54 458 V470"/>
 
-    {{-- Azadi Tower --}}
-    <path d="M78 700 C98 622 118 542 134 470 L134 440 L226 440 L226 470 C242 542 262 622 282 700"/>
-    <path d="M134 456 H226 M134 470 H226"/>
-    <path d="M164 440 V424 H196 V440 M171 424 Q180 410 189 424"/>
-    <path d="M140 700 C146 622 160 562 180 522 C200 562 214 622 220 700"/>
-    <path d="M150 470 C160 498 171 514 180 522 M210 470 C200 498 189 514 180 522"/>
-    <path d="M168 470 Q180 490 192 470"/>
-    <path d="M108 700 C120 628 136 556 150 470 M252 700 C240 628 224 556 210 470"/>
-    <path d="M96 640 Q112 636 126 640 M234 640 Q248 636 264 640 M104 600 Q118 596 132 600 M228 600 Q242 596 256 600"/>
-    <path d="M60 700 H300"/>
+    {{-- Azadi Tower: splayed legs, top block, pointed main arch, ribbed lattice --}}
+    <path d="M70 470 C92 420 110 362 118 324 M194 470 C172 420 154 362 146 324"/>
+    <path d="M117 324 Q132 328 147 324 M118 324 V298 Q132 290 146 298 V324 M122 298 V294 Q132 288 142 294 V298"/>
+    <path d="M128 316 V307 Q132 302 136 307 V316"/>
+    <path d="M100 470 C106 430 120 396 132 380 C144 396 158 430 164 470"/>
+    <path class="tehran__soft" d="M108 470 C113 436 124 406 132 393 C140 406 151 436 156 470"/>
+    <path d="M118 326 C122 350 128 368 132 380 M146 326 C142 350 136 368 132 380"/>
+    <path d="M85 470 C101 422 113 368 122 326 M179 470 C163 422 151 368 142 326"/>
+    <path class="tehran__soft" d="M124 336 L132 346 L140 336 M127 351 L132 359 L137 351 M120 330 L132 340 L144 330 M124 344 L132 352 L140 344"/>
+    <path class="tehran__soft" d="M88 446 L102 441 M162 441 L176 446 M95 424 L108 419 M156 419 L169 424 M102 402 L113 398 M151 398 L162 402 M108 380 L117 377 M147 377 L156 380"/>
 
-    {{-- Milad Tower --}}
-    <path d="M450 22 V120 M445 58 H455 M446 88 H454"/>
-    <path d="M446 120 L443 170 M454 120 L457 170"/>
-    <path d="M443 170 L420 182 L407 200 L411 218 L428 232 L472 232 L489 218 L493 200 L480 182 L457 170 Z"/>
-    <path d="M407 200 H493 M412 214 H488 M422 188 H478"/>
-    <path d="M428 232 L440 254 M472 232 L460 254"/>
-    <path d="M440 254 L436 602 M460 254 L464 602"/>
-    <path d="M439 300 H461 M438 380 H462 M437 460 H463 M437 540 H463"/>
-    <path d="M436 602 C430 642 410 672 380 700 M464 602 C470 642 490 672 520 700"/>
-    <path d="M400 700 V674 H500 V700 M418 674 V700 M482 674 V700"/>
-    <path d="M360 700 H560"/>
-
-    {{-- city blocks --}}
-    <path d="M292 700 V628 H332 V700 M302 644 H322 M302 660 H322 M302 676 H322"/>
-    <path d="M332 700 V654 H358 V700 M338 668 H352"/>
-    <path d="M540 700 V636 H578 V700 M548 652 H570 M548 668 H570"/>
-    <path d="M10 700 V662 H46 V700"/>
-
-    {{-- trees --}}
-    <path class="tehran__soft" d="M58 700 V672 M58 676 C40 676 34 656 46 646 C44 630 64 624 72 636 C88 634 92 656 78 664 C80 674 68 680 58 676"/>
-    <path class="tehran__soft" d="M362 700 V680 M362 682 C350 682 346 668 354 662 C354 652 368 648 372 656 C382 656 384 670 374 674 C374 682 368 684 362 682"/>
-    <path class="tehran__soft" d="M588 700 V676 M588 678 C576 678 572 662 580 656 C580 644 596 642 598 652"/>
-
-    {{-- street and cars --}}
-    <path d="M0 748 H600"/>
-    <path d="M40 742 V732 Q44 722 56 720 L70 712 H104 L118 720 Q132 722 134 732 V742 Z M60 720 H112"/>
-    <circle cx="62" cy="742" r="7"/><circle cx="112" cy="742" r="7"/>
-    <path d="M388 742 V733 Q392 724 402 722 L414 715 H444 L456 722 Q468 724 470 733 V742 Z M406 722 H452"/>
-    <circle cx="408" cy="742" r="6"/><circle cx="452" cy="742" r="6"/>
-    <path class="tehran__soft" d="M200 760 H236 M290 760 H326 M380 760 H416"/>
+    {{-- a few low blocks and the street --}}
+    <path d="M4 470 V420 H20 V470 M8 430 H16 M8 440 H16 M8 450 H16 M20 470 V444 H24"/>
+    <path class="tehran__ground" d="M0 470 Q100 465 200 470"/>
 </svg>

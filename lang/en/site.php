@@ -13,7 +13,7 @@ return [
     'address' => 'Address',
     'hours' => 'Opening hours',
     'hours_value' => 'Saturday, Monday and Wednesday, 9:00–17:00',
-    'switch_language' => 'فارسی',
+    'switch_language' => 'Persian',
     'not_found' => 'This page could not be found.',
     'gone' => 'This page has been removed permanently.',
     'back_home' => 'Back to the home page',
