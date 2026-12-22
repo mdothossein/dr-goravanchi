@@ -153,9 +153,8 @@ p { margin: 0 0 1.1em; }
 .tehran .tehran__ground { stroke-width: 1.6; }
 /* sits beside the arched frame (like the palms on the reference), never behind the photo */
 .tehran--doctor { inset-inline-start: calc(18% - var(--sk) * .97); }
-.tehran--book { inset-inline-end: calc(10% - var(--sk) * .97); transform: scaleX(-1); }
+.tehran--book { inset-inline-start: calc(10% - var(--sk) * .9); }
 [dir="rtl"] .tehran { transform: scaleX(-1); }
-[dir="rtl"] .tehran--book { transform: none; }
 
 /* ---------- 3. procedures ---------- */
 .procedures { padding: 7rem 0 6rem; overflow: hidden; }
