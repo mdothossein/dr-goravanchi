@@ -19,7 +19,8 @@
                 <div class="phone__screen">
                     <div class="phone__bar"><span class="phone__avatar"><img src="{{ config('clinic.image') }}" alt="" width="64" height="64" loading="lazy"></span><span>dr.goravanchi</span></div>
                     <div class="phone__grid">
-                        @foreach ($s->get('phone_images') as $p)
+                        {{-- repeated so the screen is always full, like a real feed --}}
+                        @foreach ([...$s->get('phone_images'), ...$s->get('phone_images'), ...$s->get('phone_images')] as $p)
                             @if (! empty($p['image']))<img src="{{ $p['image'] }}" alt="" width="300" height="300" loading="lazy" decoding="async">@endif
                         @endforeach
                     </div>

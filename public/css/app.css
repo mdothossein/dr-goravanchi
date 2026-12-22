@@ -57,13 +57,16 @@ p { margin: 0 0 1.1em; }
 :focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
 
 /* ---------- display type: very tall, thin caps (stand-in for Crystal Noir) ---------- */
-.display { font-family: var(--font-display); font-size: clamp(3rem, 1.4rem + 5vw, 6.75rem); line-height: .92; text-transform: uppercase; letter-spacing: -.01em; margin: 0 0 .32em; color: var(--c-ink); transform: scaleY(1.32); transform-origin: top left; }
+.display { --lines: 1; font-family: var(--font-display); font-size: clamp(3rem, 1.4rem + 5vw, 6.75rem); line-height: .92; text-transform: uppercase; letter-spacing: -.01em; margin: 0; color: var(--c-ink); transform: scaleY(1.32); transform-origin: top left;
+    /* scaleY does not take layout space: reserve the extra height below so the script line never overlaps */
+    margin-bottom: calc(.92em * .32 * var(--lines) + .25em); }
+.display:has(span + span) { --lines: 2; }
 [dir="rtl"] .display { transform-origin: top right; }
 .display span { display: block; }
 .display--center { text-align: center; transform-origin: top center; }
 .display--light { color: var(--c-light); }
 .lang-fa .display { font-family: Vazirmatn, Tahoma, sans-serif; font-weight: 300; text-transform: none; letter-spacing: 0; line-height: 1.25; font-size: clamp(2.25rem, 1.4rem + 3vw, 4rem); transform: none; margin-bottom: .2em; }
-.script { font-family: var(--font-script); color: var(--c-accent); font-size: clamp(3rem, 2rem + 3vw, 5rem); line-height: 1; margin: -.25em 0 .5em; padding-inline-start: 3rem; }
+.script { font-family: var(--font-script); color: var(--c-accent); font-size: clamp(3rem, 2rem + 3vw, 5rem); line-height: 1; margin: -.55em 0 .5em; padding-inline-start: 3rem; position: relative; }
 .script--center { text-align: center; padding-inline-start: 0; }
 .lang-fa .script { font-family: Vazirmatn, Tahoma, sans-serif; font-size: 1.5rem; padding-inline-start: 0; margin-top: .6rem; }
 
@@ -123,7 +126,7 @@ p { margin: 0 0 1.1em; }
 .hero__eyebrow { margin: 0 auto 2.5rem; max-width: 60rem; font: 500 clamp(.75rem, .55rem + .45vw, 1.0625rem)/1.6 var(--font-body); letter-spacing: .3em; text-transform: uppercase; }
 .lang-fa .hero__eyebrow { letter-spacing: 0; font-family: Vazirmatn, Tahoma, sans-serif; font-size: 1rem; }
 .hero__title { margin: 0; display: grid; justify-items: center; }
-.hero__name { font-family: var(--font-display); font-size: clamp(4rem, 1rem + 13vw, 13.5rem); line-height: .85; letter-spacing: -.02em; text-transform: uppercase; transform: scaleY(1.45); transform-origin: center; }
+.hero__name { font-family: var(--font-display); font-size: min(13.5rem, 10.6vw); line-height: .85; letter-spacing: -.02em; text-transform: uppercase; transform: scaleY(1.45); transform-origin: center; }
 .lang-fa .hero__name { font-family: Vazirmatn, Tahoma, sans-serif; font-weight: 200; letter-spacing: 0; transform: none; }
 .hero__script { font-family: var(--font-script); color: var(--c-accent); font-size: clamp(3rem, 1rem + 7vw, 8rem); line-height: 1; margin-top: -.05em; margin-inline-start: 22%; }
 .lang-fa .hero__script { font-family: Vazirmatn, Tahoma, sans-serif; font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem); margin: 1rem 0 0; }
@@ -139,7 +142,7 @@ p { margin: 0 0 1.1em; }
 .badges__logo img { width: 4.5rem; height: 4.5rem; border-radius: 50%; object-fit: cover; }
 .lang-fa .badges li { letter-spacing: 0; font-size: .75rem; }
 
-.doctor__visual { position: relative; display: grid; justify-items: end; padding-inline-start: 12%; }
+.doctor__visual { position: relative; display: grid; justify-items: end; padding-inline-start: 18%; }
 .arch { position: relative; z-index: 1; margin: 0; width: 100%; }
 .arch img { width: 100%; aspect-ratio: 4 / 5.3; object-fit: cover; border-radius: 999px 999px 0 0; filter: grayscale(1); }
 .arch::after { content: ""; position: absolute; inset: -1.1rem -1.1rem 0; border: 1px solid var(--c-sketch); border-bottom: 0; border-radius: 999px 999px 0 0; pointer-events: none; opacity: .7; }
@@ -148,8 +151,8 @@ p { margin: 0 0 1.1em; }
 .tehran { position: absolute; z-index: 0; fill: none; stroke: var(--c-sketch); stroke-width: 1.15; stroke-linecap: round; stroke-linejoin: round; }
 .tehran .tehran__far { stroke-width: .9; opacity: .55; }
 .tehran .tehran__soft { opacity: .7; }
-.tehran--doctor { inset-inline-start: -4%; bottom: -2%; width: 78%; }
-.tehran--book { inset-inline-end: -12%; bottom: -3%; width: 70%; }
+.tehran--doctor { inset-inline-start: -30%; bottom: -1%; width: 72%; stroke: var(--c-ink); opacity: .55; }
+.tehran--book { inset-inline-end: -26%; bottom: -1%; width: 62%; stroke: var(--c-ink); opacity: .55; }
 [dir="rtl"] .tehran { transform: scaleX(-1); }
 
 /* ---------- 3. procedures ---------- */
@@ -215,10 +218,10 @@ p { margin: 0 0 1.1em; }
 .phone__screen { height: 100%; background: var(--c-ink); border-radius: 2rem; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
 .phone__bar { display: flex; align-items: center; gap: .6rem; padding: 1.25rem .9rem .9rem; color: var(--c-light); font-size: .75rem; font-weight: 600; }
 .phone__avatar img { width: 2.1rem; height: 2.1rem; border-radius: 50%; object-fit: cover; object-position: 30% 20%; border: 2px solid var(--c-accent); }
-.phone__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; align-content: start; }
+.phone__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; align-content: start; overflow: hidden; }
 .phone__grid img { width: 100%; aspect-ratio: 1; object-fit: cover; }
-.recognized__logos { display: flex; align-items: center; justify-content: center; gap: 2rem; margin-top: 5rem; padding-top: 2.5rem; border-top: 1px solid var(--c-light-line); font-size: .75rem; letter-spacing: .24em; text-transform: uppercase; color: var(--c-light); }
-.recognized__logos img { height: 4rem; width: auto; }
+.recognized__logos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem 3rem; margin-top: 5rem; padding-top: 2.5rem; border-top: 1px solid var(--c-light-line); font-size: .75rem; letter-spacing: .24em; text-transform: uppercase; color: var(--c-light); }
+.recognized__logos img { height: 2.25rem; width: auto; max-width: 12rem; object-fit: contain; }
 .lang-fa .recognized__logos { letter-spacing: 0; font-size: .9375rem; }
 
 /* ---------- 7. book ---------- */
