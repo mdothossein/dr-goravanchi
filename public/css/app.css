@@ -57,10 +57,10 @@ p { margin: 0 0 1.1em; }
 :focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
 
 /* ---------- display type: very tall, thin caps (stand-in for Crystal Noir) ---------- */
-.display { --lines: 1; font-family: var(--font-display); font-size: clamp(3rem, 1.4rem + 5vw, 6.75rem); line-height: .92; text-transform: uppercase; letter-spacing: -.01em; margin: 0; color: var(--c-ink); transform: scaleY(1.32); transform-origin: top left;
+.display { --lines: 2; font-family: var(--font-display); font-size: clamp(3rem, 1.4rem + 5vw, 6.75rem); line-height: .92; text-transform: uppercase; letter-spacing: -.01em; margin: 0; color: var(--c-ink); transform: scaleY(1.32); transform-origin: top left;
     /* scaleY does not take layout space: reserve the extra height below so the script line never overlaps */
     margin-bottom: calc(.92em * .32 * var(--lines) + .25em); }
-.display:has(span + span) { --lines: 2; }
+.display:not(:has(br, span + span)):where(.feature *) { --lines: 1; }
 [dir="rtl"] .display { transform-origin: top right; }
 .display span { display: block; }
 .display--center { text-align: center; transform-origin: top center; }
