@@ -1,6 +1,6 @@
 {{-- Tehran skyline line art (Alborz, Toghrol, City Theater, Azadi, Tabiat bridge, Milad, mosque, Shams-ol-Emareh). Decorative.
      Colours come from CSS: stroke = currentColor-like var, .s = fill matching the section background. --}}
-<svg class="skyline {{ $class ?? '' }}" viewBox="0 20 1800 620" preserveAspectRatio="{{ $fit ?? 'xMidYMax meet' }}" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<svg class="skyline {{ $class ?? '' }}" viewBox="0 20 1800 620" width="1800" height="620" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="{{ $fit ?? 'xMidYMax meet' }}" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
 <g>
 <g id="alborz">
 <path d="M40 470 L120 425 L170 440 L250 370 L300 395 L380 320 L425 350 L500 300 L560 345 L640 315 L720 370 L800 300 L850 320 L930 235 L965 195 L990 190 L1030 230 L1110 315 L1160 290 L1240 360 L1310 320 L1390 385 L1470 350 L1560 420 L1620 405 L1760 475" stroke-width="1.1"/>
