@@ -104,6 +104,7 @@ p { margin: 0 0 1.1em; }
 .lang-fa .site-nav a { letter-spacing: 0; font-size: .875rem; text-transform: none; }
 .menu-toggle { display: none; }
 
+@media (min-width: 64.01rem) { .script { white-space: nowrap; } }
 @media (max-width: 64rem) {
     .site-header__inner { grid-template-columns: auto 1fr auto; gap: 1rem; }
     .brand { grid-column: 1; justify-items: start; }
