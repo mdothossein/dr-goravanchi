@@ -2,7 +2,7 @@
     @if ($s->get('background'))
         <img class="pbanner__bg" src="{{ $s->get('background') }}" alt="" width="2160" height="540" decoding="async">
     @else
-        <div class="pbanner__sketch">@include('partials.tehran-sketch', ['class' => 'tehran--banner'])@include('partials.tehran-sketch', ['class' => 'tehran--banner tehran--banner-2'])</div>
+        <div class="pbanner__sketch">@include('partials.tehran-skyline', ['fit' => 'xMidYMax slice'])</div>
     @endif
     <p class="pbanner__title" aria-hidden="true"><span>{{ $s->get('title_1') }}</span><span>{{ $s->get('title_2') }}</span></p>
     @if ($s->get('person'))

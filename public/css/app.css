@@ -141,20 +141,15 @@ p { margin: 0 0 1.1em; }
 .badges__logo img { width: 4.5rem; height: 4.5rem; border-radius: 50%; object-fit: cover; }
 .lang-fa .badges li { letter-spacing: 0; font-size: .75rem; }
 
-.doctor__visual { position: relative; display: grid; justify-items: end; padding-inline-start: 18%; }
+.doctor__visual { position: relative; display: grid; justify-items: end; padding-inline-start: 12%; }
 .arch { position: relative; z-index: 1; margin: 0; width: 100%; }
 .arch img { width: 100%; aspect-ratio: 4 / 5.3; object-fit: cover; border-radius: 999px 999px 0 0; filter: grayscale(1); }
 .arch::after { content: ""; position: absolute; inset: -1.1rem -1.1rem 0; border: 1px solid var(--c-sketch); border-bottom: 0; border-radius: 999px 999px 0 0; pointer-events: none; opacity: .7; }
 .arch--doctor img { object-position: 28% center; }
 
-.tehran { --sk: clamp(8.5rem, 13vw, 13rem); position: absolute; z-index: 2; bottom: 0; width: var(--sk); height: auto; pointer-events: none; fill: none; stroke: var(--c-ink); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
-.tehran path { vector-effect: non-scaling-stroke; }
-.tehran .tehran__soft { stroke-width: .8; opacity: .6; }
-.tehran .tehran__ground { stroke-width: 1.6; }
-/* sits beside the arched frame (like the palms on the reference), never behind the photo */
-.tehran--doctor { inset-inline-start: calc(18% - var(--sk) * .97); }
-.tehran--book { inset-inline-start: calc(10% - var(--sk) * .9); }
-[dir="rtl"] .tehran { transform: scaleX(-1); }
+.skyline { display: block; width: 100%; height: auto; fill: none; stroke: var(--c-ink); stroke-linecap: round; stroke-linejoin: round; }
+.skyline .s { fill: var(--c-bg); }
+.doctor__skyline { width: min(100% - 2.5rem, 84rem); margin: 4rem auto 0; opacity: .9; }
 
 /* ---------- 3. procedures ---------- */
 .procedures { padding: 7rem 0 6rem; overflow: hidden; }
@@ -247,9 +242,9 @@ p { margin: 0 0 1.1em; }
 .page-inner .site-header { position: sticky; }
 .pbanner { position: relative; height: clamp(16rem, 24vw, 22rem); background: var(--c-silver); overflow: hidden; color: var(--c-light); }
 .pbanner__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
-.pbanner__sketch { position: absolute; inset: 0; display: flex; justify-content: space-between; opacity: .55; }
-.pbanner__sketch .tehran { position: relative; inset: auto; height: 140%; width: auto; stroke: var(--c-light); }
-.pbanner__sketch .tehran--banner-2 { transform: scaleX(-1); }
+.pbanner__sketch { position: absolute; inset: 0; opacity: .5; }
+.pbanner__sketch .skyline { width: 100%; height: 100%; stroke: var(--c-light); }
+.pbanner__sketch .skyline .s { fill: var(--c-silver); }
 .pbanner__title { position: absolute; inset-inline-start: 1rem; bottom: 12%; margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 1rem + 2.2vw, 2.75rem); text-transform: uppercase; letter-spacing: .06em; line-height: 1.5; transform: scaleY(1.25); transform-origin: bottom left; }
 .pbanner__title span { display: block; }
 .lang-fa .pbanner__title { font-family: Vazirmatn, Tahoma, sans-serif; transform: none; text-transform: none; letter-spacing: 0; }
@@ -371,9 +366,8 @@ p { margin: 0 0 1.1em; }
     .aesthetic__grid { grid-template-columns: 1fr; gap: 3rem; }
     .aesthetic__grid::before { display: none; }
     .aesthetic__media, .aesthetic__text { grid-column: 1; grid-row: auto; }
-    .doctor__visual { padding-inline-start: 30%; }
-    .tehran { --sk: 27vw; }
-    .tehran--doctor { inset-inline-start: calc(30% - var(--sk) * .97); }
+    .doctor__visual { padding-inline-start: 8%; }
+    .doctor__skyline { margin-top: 2.5rem; }
     .phone { width: min(70%, 18rem); }
     .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .diamonds { --tile: 33vw; }

@@ -37,7 +37,7 @@ final class Procedures
                 'key' => $key,
                 'label' => $category['label'][$locale] ?? $category['label']['en'],
                 'url' => $items[0]['url'],
-                'image' => self::media($category['image']),
+                'image' => self::media(is_array($category['image']) ? ($category['image'][$locale] ?? reset($category['image'])) : $category['image']),
                 'items' => $items,
             ];
         }

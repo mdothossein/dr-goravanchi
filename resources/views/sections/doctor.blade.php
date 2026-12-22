@@ -27,7 +27,6 @@
         </div>
 
         <div class="doctor__visual">
-            @if ($s->get('sketch', true))@include('partials.tehran-sketch', ['class' => 'tehran--doctor'])@endif
             @if ($s->get('image'))
                 <figure class="arch arch--doctor">
                     <img src="{{ $s->get('image') }}" alt="{{ $s->get('script') }}" width="1280" height="1210" loading="lazy" decoding="async">
@@ -35,4 +34,7 @@
             @endif
         </div>
     </div>
+    @if ($s->get('sketch', true))
+        <div class="doctor__skyline">@include('partials.tehran-skyline')</div>
+    @endif
 </section>

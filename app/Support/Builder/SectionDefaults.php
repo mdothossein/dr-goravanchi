@@ -141,7 +141,6 @@ final class SectionDefaults
             'script' => __('home.book_script', [], $locale),
             'text' => __('home.book_text', [], $locale),
             'image' => Procedures::media('2026/08/d3b2d967-de44-48aa-a846-a43addd9b60b.jpg'),
-            'sketch' => true,
             'submit_text' => __('home.form_submit', [], $locale),
             'note' => __('home.form_note', [], $locale),
         ]];

@@ -61,7 +61,7 @@ class Section extends Model
             'script' => ['type' => 'text', 'label' => 'متن دست‌نویس مسی'],
             'text' => ['type' => 'textarea', 'label' => 'متن'],
             'image' => ['type' => 'media', 'label' => 'عکس دکتر'],
-            'sketch' => ['type' => 'bool', 'label' => 'طرح خطی تهران پشت عکس', 'default' => true],
+            'sketch' => ['type' => 'bool', 'label' => 'طرح خطی تهران زیر این بخش', 'default' => true],
             'badges' => ['type' => 'repeater', 'label' => 'نشان‌ها و افتخارات', 'fields' => [
                 'image' => ['type' => 'media', 'label' => 'لوگو (اختیاری)'],
                 'title' => ['type' => 'text', 'label' => 'عنوان'],
@@ -129,7 +129,6 @@ class Section extends Model
             'script' => ['type' => 'text', 'label' => 'متن دست‌نویس مسی'],
             'text' => ['type' => 'textarea', 'label' => 'متن'],
             'image' => ['type' => 'media', 'label' => 'عکس (قاب کمانی)'],
-            'sketch' => ['type' => 'bool', 'label' => 'طرح خطی تهران کنار عکس', 'default' => true],
             'submit_text' => ['type' => 'text', 'label' => 'متن دکمهٔ ارسال'],
             'note' => ['type' => 'text', 'label' => 'توضیح زیر فرم'],
         ]],

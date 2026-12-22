@@ -76,7 +76,7 @@ class PageSeoTest extends TestCase
         $this->assertSame(1, substr_count($html, '<h1'));
         $this->assertStringContainsString('<h1 class="hero__eyebrow">Dr. Farhood Goravanchi · Plastic, Aesthetic &amp; Reconstructive Surgeon in Tehran</h1>', $html);
 
-        foreach (['class="doctor"', 'id="procedures"', 'id="book"', 'class="diamond"', 'Recognized &amp; Renowned', 'class="tehran', '<video class="hero__media"'] as $part) {
+        foreach (['class="doctor"', 'id="procedures"', 'id="book"', 'class="diamond"', 'Recognized &amp; Renowned', 'class="skyline', '<video class="hero__media"'] as $part) {
             $this->assertStringContainsString($part, $html);
         }
 

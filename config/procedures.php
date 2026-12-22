@@ -6,12 +6,13 @@
  * "breast-lift" vs "breast-lift-mastopexy"). null = no page in that language.
  *
  * Each item: [en_slug, fa_slug, en_label, fa_label]
+ * Images differ per language, as on the live site (English pages use the *-gallery-en pictures).
  */
 
 return [
     'nose' => [
         'label' => ['en' => 'Rhinoplasty', 'fa' => 'جراحی بینی'],
-        'image' => '2026/08/6896d7b8-c03f-4564-a105-e5742058cff7.jpg',
+        'image' => ['fa' => '2026/08/6896d7b8-c03f-4564-a105-e5742058cff7.jpg', 'en' => '2026/09/rhinoplasty-gallery-en.jpg'],
         'items' => [
             ['rhinoplasty', 'rhinoplasty', 'Rhinoplasty', 'رینوپلاستی'],
             ['revision-rhinoplasty', 'revision-rhinoplasty', 'Revision Rhinoplasty', 'رینوپلاستی ترمیمی'],
@@ -20,7 +21,7 @@ return [
     ],
     'face' => [
         'label' => ['en' => 'Face', 'fa' => 'صورت'],
-        'image' => '2026/08/a90b92d7-2422-4758-8dcb-064349154ea9.jpg',
+        'image' => ['fa' => '2026/08/a90b92d7-2422-4758-8dcb-064349154ea9.jpg', 'en' => '2026/08/3b01407b-71f0-4132-8be4-13a21b6ef7dc.jpg'],
         'items' => [
             ['face-lift', 'face-lift', 'Facelift', 'لیفت صورت'],
             ['neck-lift-neck-contouring', 'neck-lift-neck-contouring', 'Neck Lift', 'لیفت گردن'],
@@ -33,7 +34,7 @@ return [
     ],
     'breast' => [
         'label' => ['en' => 'Breast', 'fa' => 'سینه'],
-        'image' => '2026/08/e819bd76-b353-4be7-acd5-6007aabec2ff.jpg',
+        'image' => ['fa' => '2026/08/e819bd76-b353-4be7-acd5-6007aabec2ff.jpg', 'en' => '2026/09/breast-surgery-gallery-en.jpg'],
         'items' => [
             ['breast-augmentation', 'breast-augmentation', 'Breast Augmentation', 'افزایش حجم سینه'],
             ['breast-lift-mastopexy', 'breast-lift', 'Breast Lift', 'لیفت سینه'],
@@ -45,7 +46,7 @@ return [
     ],
     'body' => [
         'label' => ['en' => 'Body', 'fa' => 'بدن'],
-        'image' => '2026/08/17f24c08-b15d-4560-8cb9-a60cfa68d932.jpg',
+        'image' => ['fa' => '2026/08/17f24c08-b15d-4560-8cb9-a60cfa68d932.jpg', 'en' => '2026/09/abdomen-body-gallery-en.jpg'],
         'items' => [
             ['liposuction', 'liposuction', 'Liposuction', 'لیپوساکشن'],
             ['tummy-tuck-abdominoplasty', 'tummy-tuckabdominoplasty', 'Tummy Tuck', 'ابدومینوپلاستی'],
@@ -59,7 +60,7 @@ return [
     ],
     'skin' => [
         'label' => ['en' => 'Skin', 'fa' => 'پوست'],
-        'image' => '2026/08/3cd4f4de-1db5-4ab7-864d-a5fa98462932.jpg',
+        'image' => ['fa' => '2026/08/3cd4f4de-1db5-4ab7-864d-a5fa98462932.jpg', 'en' => '2026/09/skin-rejuvenation-gallery-en.jpg'],
         'items' => [
             ['skin-care', 'skin-care', 'Skin Care', 'مراقبت از پوست'],
             ['botox-cosmetic', 'botox-cosmetic', 'Botox', 'بوتاکس'],
@@ -74,7 +75,7 @@ return [
     ],
     'reconstructive' => [
         'label' => ['en' => 'Reconstructive', 'fa' => 'ترمیمی'],
-        'image' => '2026/08/0dd041e7-c444-4d72-a591-f6a125295769.jpg',
+        'image' => ['fa' => '2026/08/0dd041e7-c444-4d72-a591-f6a125295769.jpg', 'en' => '2026/09/reconstructive-surgery-gallery-en.jpg'],
         'items' => [
             ['hand-reconstruction', 'hand-reconstruction', 'Hand Surgery', 'جراحی ترمیمی دست'],
             ['burn-and-complex-wound-care', 'burn-and-complex-wound-care', 'Burn & Wound Care', 'درمان سوختگی و زخم'],

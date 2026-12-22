@@ -19,7 +19,6 @@
             </form>
         </div>
         <div class="book__visual">
-            @if ($s->get('sketch', true))@include('partials.tehran-sketch', ['class' => 'tehran--book'])@endif
             @if ($s->get('image'))
                 <figure class="arch arch--book">
                     <img src="{{ $s->get('image') }}" alt="" width="800" height="1100" loading="lazy" decoding="async">
