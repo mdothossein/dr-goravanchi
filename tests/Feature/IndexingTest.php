@@ -91,6 +91,14 @@ class IndexingTest extends TestCase
         $this->withUnencryptedCookie('staging_ok', 'forged')->get('/en/')->assertStatus(401);
     }
 
+    public function test_sign_in_tolerates_phone_keyboards(): void
+    {
+        config(['site.staging_auth.user' => 'clinic', 'site.staging_auth.password' => 'secret']);
+
+        $this->post('/_staging/', ['user' => 'Clinic ', 'password' => 'secret ', 'next' => '/en/'])->assertStatus(303);
+        $this->post('/_staging/', ['user' => 'clinic', 'password' => 'Secret', 'next' => '/en/'])->assertStatus(401);
+    }
+
     public function test_sign_in_never_redirects_to_another_site(): void
     {
         config(['site.staging_auth.user' => 'clinic', 'site.staging_auth.password' => 'secret']);

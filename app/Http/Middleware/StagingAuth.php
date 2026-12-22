@@ -35,8 +35,9 @@ class StagingAuth
         $token = hash_hmac('sha256', $user."\n".$password, (string) config('app.key'));
 
         if ($request->isMethod('POST') && $request->getPathInfo() === self::PATH) {
-            $ok = hash_equals($user, (string) $request->input('user'))
-                && hash_equals($password, (string) $request->input('password'));
+            // phone keyboards capitalise the first letter and add a trailing space
+            $ok = hash_equals(mb_strtolower(trim($user)), mb_strtolower(trim((string) $request->input('user'))))
+                && hash_equals(trim($password), trim((string) $request->input('password')));
 
             if (! $ok) {
                 return $this->locked($request, failed: true);
@@ -68,8 +69,8 @@ class StagingAuth
             .($failed ? '<p class="staging-lock__error">Wrong username or password.</p>' : '<p>new.dr-goravanchi.com is private. Please sign in.</p>')
             .'<form method="post" action="'.self::PATH.'">'
             .'<input type="hidden" name="next" value="'.$e($this->safeNext($next)).'">'
-            .'<label>Username <input name="user" autocomplete="username" required></label>'
-            .'<label>Password <input name="password" type="password" autocomplete="current-password" required></label>'
+            .'<label>Username <input name="user" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>'
+            .'<label>Password <input name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>'
             .'<button class="btn" type="submit">Sign in</button></form></main></body></html>';
 
         return response($html, 401, [
