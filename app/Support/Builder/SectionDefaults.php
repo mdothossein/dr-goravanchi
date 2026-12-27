@@ -63,7 +63,7 @@ final class SectionDefaults
                 'video' => '/brand/goravanchi-hero.mp4',
                 'poster' => '/brand/goravanchi-hero-poster.jpg',
                 'image' => $img('0dd041e7-c444-4d72-a591-f6a125295769.jpg'),
-                'overlay' => 45,
+                'overlay' => 60,
             ]],
             ['doctor', [
                 'title_1' => $en ? 'Natural' : 'نتیجهٔ',
