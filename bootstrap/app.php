@@ -37,6 +37,9 @@ return Application::configure(basePath: dirname(__DIR__))
             SecurityHeaders::class,
         ]);
 
+        // the lock's cookie is already a signed hash and is set outside "web"; decrypting it would lock the admin for good
+        $middleware->encryptCookies(except: [StagingAuth::COOKIE]);
+
         $middleware->appendToGroup('web', [StagingAuth::class, RobotsTag::class.':noindex', SecurityHeaders::class.':admin']);
 
         $middleware->alias([

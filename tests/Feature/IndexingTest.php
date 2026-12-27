@@ -89,6 +89,10 @@ class IndexingTest extends TestCase
 
         $this->withUnencryptedCookie('staging_ok', $cookie->getValue())->get('/en/')->assertOk();
         $this->withUnencryptedCookie('staging_ok', 'forged')->get('/en/')->assertStatus(401);
+
+        // the admin panel runs in the "web" group, which decrypts cookies
+        $this->withUnencryptedCookie('staging_ok', $cookie->getValue())->get('/admin/setup')->assertOk();
+        $this->withUnencryptedCookie('staging_ok', 'forged')->get('/admin/setup')->assertStatus(401);
     }
 
     public function test_sign_in_tolerates_phone_keyboards(): void
