@@ -35,6 +35,9 @@ return [
         ],
     ],
 
+    /* The live WordPress site that pages are copied from (admin > system tools) */
+    'wordpress_url' => env('WORDPRESS_URL', 'https://dr-goravanchi.com'),
+
     /* Same separator as the WordPress titles: "رینوپلاستی – دکتر فرهود گوراوانچی" */
     'title_separator' => ' – ',
 

@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Services\WordPressImporter;
 use App\Support\ContentVersion;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
+use Throwable;
 
 /**
  * Maintenance buttons. The host has no SSH, so the commands that would
@@ -24,7 +26,7 @@ class SystemController extends Controller
         return view('admin.system', ['commands' => self::COMMANDS, 'output' => session('output')]);
     }
 
-    public function run(Request $request)
+    public function run(Request $request, WordPressImporter $importer)
     {
         $key = (string) $request->input('command');
 
@@ -32,6 +34,20 @@ class SystemController extends Controller
             ContentVersion::bump();
 
             return back()->with('status', 'کش صفحه‌ها خالی شد؛ همهٔ صفحه‌ها در بازدید بعدی از نو ساخته می‌شوند.');
+        }
+
+        if ($key === 'import-en') {
+            try {
+                $result = $importer->pages('en');
+            } catch (Throwable $e) {
+                report($e);
+
+                return back()->withErrors(['import' => 'انتقال انجام نشد: '.$e->getMessage()]);
+            }
+
+            return back()
+                ->with('status', count($result['created']).' صفحه منتقل شد؛ '.count($result['skipped']).' صفحه از قبل بود و دست نخورد.')
+                ->with('output', implode("\n", $result['created']));
         }
 
         abort_unless(isset(self::COMMANDS[$key]), 404);

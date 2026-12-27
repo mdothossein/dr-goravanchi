@@ -9,6 +9,7 @@
       <form method="post" action="{{ route('admin.system.run') }}">@csrf<input type="hidden" name="command" value="{{ $key }}"><button class="btn">{{ $label }}</button></form>
     @endforeach
     <form method="post" action="{{ route('admin.system.run') }}">@csrf<input type="hidden" name="command" value="pages"><button class="btn">خالی کردن کش صفحه‌ها</button></form>
+    <form method="post" action="{{ route('admin.system.run') }}">@csrf<input type="hidden" name="command" value="import-en"><button class="btn">انتقال صفحه‌های انگلیسی از وردپرس</button></form>
   </div>
   @if ($output)<pre class="out">{{ $output }}</pre>@endif
 </section>
