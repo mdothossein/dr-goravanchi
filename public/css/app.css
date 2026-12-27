@@ -140,7 +140,7 @@ p { margin: 0 0 1.1em; }
 .badges { list-style: none; margin: 2.5rem 0 3rem; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 1.75rem; }
 .badges li { display: grid; font-size: .625rem; letter-spacing: .08em; text-transform: uppercase; color: var(--c-muted); line-height: 1.4; }
 .badges strong { font-family: var(--font-serif); font-weight: 500; font-size: .8125rem; color: var(--c-ink); letter-spacing: .04em; }
-.badges__logo img { width: 4.5rem; height: 4.5rem; border-radius: 50%; object-fit: cover; }
+.badges__logo img { box-sizing: border-box; width: 4.5rem; height: 4.5rem; padding: .45rem; border-radius: 50%; background: var(--c-dark); object-fit: contain; }
 .lang-fa .badges li { letter-spacing: 0; font-size: .75rem; }
 
 .doctor__visual { position: relative; display: grid; justify-items: end; padding-inline-start: 12%; }

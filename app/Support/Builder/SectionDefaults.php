@@ -73,7 +73,7 @@ final class SectionDefaults
                 'image' => $c['image'],
                 'sketch' => true,
                 'badges' => [
-                    ['image' => $img('11111111.jpg'), 'title' => '', 'subtitle' => ''],
+                    ['image' => '/brand/gol-abbasi.webp', 'title' => '', 'subtitle' => ''],
                     ['title' => __('home.badge_board', [], $locale), 'subtitle' => __('home.badge_board_sub', [], $locale)],
                     ['title' => __('home.badge_uni', [], $locale), 'subtitle' => __('home.badge_uni_sub', [], $locale)],
                     ['title' => __('home.badge_council', [], $locale), 'subtitle' => __('home.badge_council_sub', ['no' => $en ? $c['medical_council_no'] : fa_digits($c['medical_council_no'])], $locale)],
