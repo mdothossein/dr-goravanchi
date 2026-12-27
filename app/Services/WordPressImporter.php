@@ -177,7 +177,10 @@ class WordPressImporter
     {
         $doc = new DOMDocument;
         $prev = libxml_use_internal_errors(true);
-        $doc->loadHTML('<!DOCTYPE html><html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></head><body>'.$html.'</body></html>', LIBXML_NONET);
+        // plain ASCII in, UTF-8 out: no charset tag, which cPanel's file API rewrites when it saves this file
+        $ascii = mb_encode_numericentity($html, [0x80, 0x10FFFF, 0, 0x1FFFFF], 'UTF-8');
+        $doc->loadHTML('<!DOCTYPE html><html><body>'.$ascii.'</body></html>', LIBXML_NONET);
+        $doc->encoding = 'UTF-8';
         libxml_clear_errors();
         libxml_use_internal_errors($prev);
 
