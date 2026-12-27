@@ -151,7 +151,9 @@ p { margin: 0 0 1.1em; }
 
 .skyline { display: block; width: 100%; height: auto; fill: none; stroke: var(--c-ink); stroke-linecap: round; stroke-linejoin: round; }
 .skyline .s { fill: var(--c-bg); }
-.doctor__skyline { width: min(100% - 2.5rem, 84rem); margin: 4rem auto 0; opacity: .9; }
+.doctor__skyline { width: min(100% - 2.5rem, 84rem); margin: 0 auto; opacity: .9; }
+/* English: Milad rises between the text and the portrait; in Persian the portrait is on that side */
+@media (min-width: 56.01rem) { .lang-en .doctor__skyline { margin-top: -3rem; } }
 
 /* ---------- 3. procedures ---------- */
 .procedures { padding: 7rem 0 6rem; overflow: hidden; }
@@ -367,7 +369,7 @@ p { margin: 0 0 1.1em; }
     .aesthetic__grid::before { display: none; }
     .aesthetic__media, .aesthetic__text { grid-column: 1; grid-row: auto; }
     .doctor__visual { padding-inline-start: 8%; }
-    .doctor__skyline { margin-top: 2.5rem; }
+    .doctor__skyline { margin-top: 1rem; }
     .phone { width: min(70%, 18rem); }
     .site-footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .diamonds { --tile: 33vw; }

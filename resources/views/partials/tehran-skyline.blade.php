@@ -1,4 +1,4 @@
-{{-- Tehran skyline line art (Alborz, Toghrol, City Theater, Azadi, Tabiat bridge, Milad, mosque, Shams-ol-Emareh). Decorative.
+{{-- Tehran skyline line art (Alborz, Toghrol, City Theater, Azadi, Milad, Tabiat bridge, mosque, Shams-ol-Emareh). Decorative.
      Colours come from CSS: stroke = currentColor-like var, .s = fill matching the section background. --}}
 <svg class="skyline {{ $class ?? '' }}" viewBox="0 20 1800 620" width="1800" height="620" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" preserveAspectRatio="{{ $fit ?? 'xMidYMax meet' }}" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
 <g>
@@ -28,12 +28,14 @@
 <path d="M728 420 L728 600" stroke-width="0.6"/>
 <path d="M741 420 L741 600" stroke-width="0.6"/>
 <path d="M754 420 L754 600" stroke-width="0.6"/>
+<g transform="translate(336 0)">
 <path d="M772 335 L816 335 L816 600 L772 600 Z" stroke-width="1.2" class="s"/>
 <path d="M783 323 L805 323 L805 335 L783 335 Z" stroke-width="1.1" class="s"/>
 <path d="M794 323 L794 289" stroke-width="1.1"/>
 <path d="M783 345 L783 600" stroke-width="0.6"/>
 <path d="M794 345 L794 600" stroke-width="0.6"/>
 <path d="M805 345 L805 600" stroke-width="0.6"/>
+</g>
 <path d="M822 600 L822 407 L880 385 L880 600 Z" stroke-width="1.2" class="s"/>
 <path d="M836.5 411 L836.5 600" stroke-width="0.6"/>
 <path d="M851 411 L851 600" stroke-width="0.6"/>
@@ -281,7 +283,7 @@
 <path d="M382 600 L392 593 L484 593 L494 600 Z" stroke-width="1.2" class="s"/>
 <path d="M738 600 L728 593 L636 593 L626 600 Z" stroke-width="1.2" class="s"/>
 </g>
-<g id="tabiat-bridge">
+<g id="tabiat-bridge" transform="translate(78 0)">
 <path d="M862 600 L848.9 555 L819 531.7" stroke-width="2.4"/>
 <path d="M862 600 L858 555 L845 524.3" stroke-width="2.4"/>
 <path d="M868 600 L872 555 L885 515.4" stroke-width="2.4"/>
@@ -351,7 +353,7 @@
 <path d="M780 600 L780 544 L764 600 Z" stroke-width="1.4" class="s"/>
 <path d="M1110 600 L1110 544 L1126 600 Z" stroke-width="1.4" class="s"/>
 </g>
-<g id="milad-tower">
+<g id="milad-tower" transform="translate(-368 0)">
 <path d="M1120 600 L1130 566 L1190 566 L1200 600 Z" stroke-width="1.6" class="s"/>
 <path d="M1130 600 L1136 566" stroke-width="0.8"/>
 <path d="M1140 600 L1144 566" stroke-width="0.8"/>
@@ -663,9 +665,11 @@
 <path d="M746 600 L746 578" stroke-width="1.2"/>
 <path d="M746 590.0 C734.0 590.0 738 570.0 746 560 C754 570.0 758.0 590.0 746 590.0 Z" stroke-width="1.2" class="s"/>
 <path d="M746 590 L746 572" stroke-width="0.9"/>
+<g transform="translate(-258 0)">
 <path d="M1100 600 L1100 574.7" stroke-width="1.2"/>
 <path d="M1100 588.5 C1088.0 588.5 1092 565.5 1100 554 C1108 565.5 1112.0 588.5 1100 588.5 Z" stroke-width="1.2" class="s"/>
 <path d="M1100 588.5 L1100 567.8" stroke-width="0.9"/>
+</g>
 <path d="M1212 600 L1212 563.7" stroke-width="1.2"/>
 <path d="M1212 583.5 C1195.5 583.5 1201 550.5 1212 534 C1223 550.5 1228.5 583.5 1212 583.5 Z" stroke-width="1.2" class="s"/>
 <path d="M1212 583.5 L1212 553.8" stroke-width="0.9"/>
