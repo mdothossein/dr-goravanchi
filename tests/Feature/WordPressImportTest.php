@@ -4,8 +4,9 @@ namespace Tests\Feature;
 
 use App\Models\Page;
 use App\Models\User;
+use App\Services\WordPressImporter;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Http;
+use Mockery\MockInterface;
 use Tests\TestCase;
 
 class WordPressImportTest extends TestCase
@@ -24,7 +25,8 @@ class WordPressImportTest extends TestCase
 
     private function import(array $pages): void
     {
-        Http::fake(['dr-goravanchi.com/wp-json/*' => Http::response($pages, 200, ['X-WP-TotalPages' => '1'])]);
+        $this->partialMock(WordPressImporter::class, fn (MockInterface $mock) => $mock
+            ->shouldAllowMockingProtectedMethods()->shouldReceive('request')->once()->andReturn([$pages, 1]));
         $this->actingAs(User::factory()->create(['is_admin' => true]))
             ->post('/admin/system', ['command' => 'import-en'])->assertRedirect()->assertSessionHasNoErrors();
     }

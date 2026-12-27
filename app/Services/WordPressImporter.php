@@ -7,8 +7,8 @@ use DOMDocument;
 use DOMElement;
 use DOMXPath;
 use Illuminate\Support\Carbon;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 /**
  * Copies the published WordPress pages of one language into this site, over
@@ -85,13 +85,46 @@ class WordPressImporter
         $n = 1;
 
         do {
-            $response = Http::timeout(40)->acceptJson()
-                ->get($source.'/wp-json/wp/v2/pages', ['lang' => $locale, 'per_page' => 50, 'page' => $n, 'orderby' => 'id', 'order' => 'asc'])
-                ->throw();
-            $all = [...$all, ...$response->json()];
-        } while ($n++ < (int) $response->header('X-WP-TotalPages'));
+            [$pages, $total] = $this->request($source.'/wp-json/wp/v2/pages?'.http_build_query([
+                'lang' => $locale, 'per_page' => 50, 'page' => $n, 'orderby' => 'id', 'order' => 'asc',
+            ]));
+            $all = [...$all, ...$pages];
+        } while ($n++ < $total);
 
         return $all;
+    }
+
+    /**
+     * Plain cURL, not Laravel's Http client: the host has the "psr" PHP
+     * extension, whose interfaces clash with Guzzle and end in a fatal error.
+     *
+     * @return array{0: list<array<string, mixed>>, 1: int} the pages and how many result pages there are
+     */
+    protected function request(string $url): array
+    {
+        $total = 1;
+        $curl = curl_init($url);
+        curl_setopt_array($curl, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 40,
+            CURLOPT_HTTPHEADER => ['Accept: application/json'],
+            CURLOPT_HEADERFUNCTION => function ($curl, string $line) use (&$total): int {
+                if (stripos($line, 'X-WP-TotalPages:') === 0) {
+                    $total = (int) trim(substr($line, 16));
+                }
+
+                return strlen($line);
+            },
+        ]);
+        $body = curl_exec($curl);
+        $status = (int) curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+        $pages = is_string($body) ? json_decode($body, true) : null;
+
+        if ($status !== 200 || ! is_array($pages)) {
+            throw new RuntimeException("WordPress answered $status ".curl_error($curl));
+        }
+
+        return [$pages, $total];
     }
 
     /** Text and pictures only: no scripts, styles, editor classes, empty paragraphs or page builder wrappers. */
